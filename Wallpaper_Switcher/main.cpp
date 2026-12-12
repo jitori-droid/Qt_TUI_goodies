@@ -1,4 +1,5 @@
 #include "ncurses_custom_utils.cpp"
+#include <menu.h>
 #include <ncurses.h>
 
 int
@@ -21,7 +22,7 @@ main ()
     {
       ch = getch ();
     }
-  while (ch != 'q');
+  while (ch != QUIT_CHAR);
   destroy_win (wallpaperListingWindow);
   destroy_win (wallpaperViewWindow);
   endwin ();

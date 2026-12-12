@@ -2,6 +2,8 @@
 #define NCURSES_CUSTOM_UTILS
 #include "../ncurses_custom_utils.h"
 
+#define QUIT_CHAR 'q'
+
 WINDOW *
 create_newwin (int height, int width, int starty, int startx)
 {
