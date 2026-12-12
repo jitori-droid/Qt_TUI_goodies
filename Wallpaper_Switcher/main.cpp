@@ -10,21 +10,26 @@ main ()
   noecho ();
   keypad (stdscr, TRUE);
   refresh ();
-  WINDOW *wallpaperListingWindow = create_newwin (LINES, 38, 0, 0);
+  WINDOW *wallpaperListingWindow = createNewWindow (LINES, 38, 0, 0);
   wprintw (wallpaperListingWindow, "Wallpaper Listing");
   wrefresh (wallpaperListingWindow);
-  WINDOW *wallpaperViewWindow = create_newwin (LINES, COLS - 38, 0, 38);
+  WINDOW *wallpaperViewWindow = createNewWindow (LINES, COLS - 38, 0, 38);
   wprintw (wallpaperViewWindow, "Wallpaper View");
   wrefresh (wallpaperViewWindow);
 
-  char ch;
+  int ch_int;
   do
     {
-      ch = getch ();
+      ch_int = getch ();
+      if ((int)ch_int == KEY_RESIZE)
+        {
+          resizeUpdateWindow (wallpaperListingWindow, LINES, 38, 0, 0);
+          resizeUpdateWindow (wallpaperViewWindow, LINES, COLS - 38, 0, 38);
+        }
     }
-  while (ch != QUIT_CHAR);
-  destroy_win (wallpaperListingWindow);
-  destroy_win (wallpaperViewWindow);
+  while (ch_int != (int)QUIT_CHAR);
+  destroyWindow (wallpaperListingWindow);
+  destroyWindow (wallpaperViewWindow);
   endwin ();
   return 0;
 }

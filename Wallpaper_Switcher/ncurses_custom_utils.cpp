@@ -1,29 +1,30 @@
 #ifndef NCURSES_CUSTOM_UTILS
 #define NCURSES_CUSTOM_UTILS
 #include "../ncurses_custom_utils.h"
+#include <ncurses.h>
 
 #define QUIT_CHAR 'q'
 
 WINDOW *
-create_newwin (int height, int width, int starty, int startx)
+createNewWindow (int height, int width, int startY, int startX)
 {
-  WINDOW *local_win;
+  WINDOW *localWindow;
 
-  local_win = newwin (height, width, starty, startx);
-  box (local_win, 0, 0);
-  wrefresh (local_win); /* Show that box 		*/
+  localWindow = newwin (height, width, startY, startX);
+  box (localWindow, 0, 0);
+  wrefresh (localWindow); /* Show that box 		*/
 
-  return local_win;
+  return localWindow;
 }
 
 void
-destroy_win (WINDOW *local_win)
+destroyWindow (WINDOW *localWindow)
 {
-  /* box(local_win, ' ', ' '); : This won't produce the desired
+  /* box(localWindow, ' ', ' '); : This won't produce the desired
    * result of erasing the window. It will leave it's four corners
    * and so an ugly remnant of window.
    */
-  wborder (local_win, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');
+  wborder (localWindow, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');
   /* The parameters taken are
    * 1. win: the window on which to operate
    * 2. ls: character to be used for the left side of the window
@@ -35,8 +36,18 @@ destroy_win (WINDOW *local_win)
    * 8. bl: character to be used for the bottom left corner of the window
    * 9. br: character to be used for the bottom right corner of the window
    */
-  wrefresh (local_win);
-  delwin (local_win);
+  wrefresh (localWindow);
+  delwin (localWindow);
+}
+
+void
+resizeUpdateWindow (WINDOW *localWindow, int lines, int columns, int startY,
+                    int startX)
+{
+  wresize (localWindow, lines, columns);
+  mvwin (localWindow, startY, startX);
+  redrawwin (localWindow);
+  wrefresh (localWindow);
 }
 
 #endif
