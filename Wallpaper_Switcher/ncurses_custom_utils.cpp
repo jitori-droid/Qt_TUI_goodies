@@ -20,7 +20,7 @@ DWORD usernameLength = (UNLEN + 1);
 GetUserName(usernameCharacters, &usernameLength);
 std::string username = usernameCharacters;
 std::string wallpaperDirectoryPath =
-    "C:\\Users\\" + username + "\\Pictures\\Wallpaper"
+    "C:\\Users\\" + username + "\\Pictures\\Wallpapers"
 #else
 #include <unistd.h>
 
@@ -28,7 +28,7 @@ char usernameCharacters[256];
 int result = getlogin_r(usernameCharacters, 256);
 std::string username = usernameCharacters;
 std::string wallpaperDirectoryPath =
-    "/home/" + username + "/Pictures/Wallpaper";
+    "/home/" + username + "/Pictures/Wallpapers";
 #endif
     ; // In this ifdef else block all the os specific code should be inserted
 
