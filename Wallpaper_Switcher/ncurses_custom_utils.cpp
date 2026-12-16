@@ -128,6 +128,10 @@ void initializeApplication() {
   wallpaperFileItems = createItemsOutOfFilePaths(wallpaperFiles);
   wallpaperFileMenu = new_menu((ITEM **)wallpaperFileItems);
   post_menu(wallpaperFileMenu);
+
+  refresh();
+  wrefresh(wallpaperListingWindow);
+  wrefresh(wallpaperViewWindow);
 }
 
 void controlApplicationLoop() {

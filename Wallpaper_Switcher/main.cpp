@@ -2,9 +2,6 @@
 
 int main() {
   initializeApplication();
-  refresh();
-  wrefresh(wallpaperListingWindow);
-  wrefresh(wallpaperViewWindow);
 
   do {
     controlApplicationLoop();
