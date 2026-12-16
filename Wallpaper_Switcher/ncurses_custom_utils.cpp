@@ -1,6 +1,6 @@
 #ifndef NCURSES_CUSTOM_UTILS
 #define NCURSES_CUSTOM_UTILS
-#include "../ncurses_custom_utils.h"
+#include "../ncurses_custom_utils.hpp"
 #include <filesystem>
 #include <menu.h>
 #include <ncurses.h>
