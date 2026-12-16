@@ -1,4 +1,4 @@
-#include "ncurses_custom_utils.cpp"
+#include "ncursesWallpaperSwitcher.cpp"
 
 int main() {
   initializeApplication();
