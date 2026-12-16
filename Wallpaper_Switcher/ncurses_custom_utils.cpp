@@ -107,4 +107,45 @@ void resizeUpdateWindow(WINDOW *localWindow, int lines, int columns, int startY,
   wrefresh(localWindow);
 }
 
+WINDOW *wallpaperListingWindow;
+WINDOW *wallpaperViewWindow;
+ITEM **wallpaperFileItems;
+MENU *wallpaperFileMenu;
+pathVector wallpaperFiles;
+int ch_int;
+
+void initializeApplication() {
+  initscr();
+  cbreak();
+  noecho();
+  keypad(stdscr, TRUE);
+  wallpaperListingWindow = createNewWindow(LINES, 38, 0, 0);
+  wprintw(wallpaperListingWindow, "Wallpaper Listing");
+  wallpaperViewWindow = createNewWindow(LINES, COLS - 38, 0, 38);
+  wprintw(wallpaperViewWindow, "Wallpaper View");
+
+  wallpaperFiles = getFilePaths(wallpaperDirectoryPath);
+  wallpaperFileItems = createItemsOutOfFilePaths(wallpaperFiles);
+  wallpaperFileMenu = new_menu((ITEM **)wallpaperFileItems);
+  post_menu(wallpaperFileMenu);
+}
+
+void controlApplicationLoop() {
+  ch_int = getch();
+  if ((int)ch_int == KEY_RESIZE) {
+    resizeUpdateWindow(wallpaperListingWindow, LINES, 38, 0, 0);
+    resizeUpdateWindow(wallpaperViewWindow, LINES, COLS - 38, 0, 38);
+  }
+}
+
+void exitApplication() {
+  destroyWindow(wallpaperListingWindow);
+  destroyWindow(wallpaperViewWindow);
+  for (int itemNumber = 0; itemNumber < wallpaperFiles.size(); itemNumber++) {
+    ITEM *item = wallpaperFileItems[itemNumber];
+    free_item(item);
+  }
+  free_menu(wallpaperFileMenu);
+  endwin();
+}
 #endif
