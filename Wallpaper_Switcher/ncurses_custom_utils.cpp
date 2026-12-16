@@ -53,7 +53,7 @@ pathVector getFilePaths(std::string pathToDirectory) {
   return filePaths;
 }
 
-ITEM **createItemsOutOfFilePaths(pathVector filePaths) {
+ITEM **createItemsOutOfFilePaths(const pathVector &filePaths) {
   ITEM **ItemsOfFilePaths;
   int numberOfPaths = filePaths.size();
   ItemsOfFilePaths = (ITEM **)calloc(numberOfPaths + 1, sizeof(ITEM *));
