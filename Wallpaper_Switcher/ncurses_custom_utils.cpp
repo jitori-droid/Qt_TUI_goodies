@@ -1,30 +1,89 @@
 #ifndef NCURSES_CUSTOM_UTILS
 #define NCURSES_CUSTOM_UTILS
 #include "../ncurses_custom_utils.h"
+#include <filesystem>
+#include <menu.h>
 #include <ncurses.h>
+#include <string>
+#include <sys/stat.h>
+#include <vector>
 
 #define QUIT_CHAR 'q'
+using pathVector = std::vector<std::string>;
 
-WINDOW *
-createNewWindow (int height, int width, int startY, int startX)
-{
+#ifdef _WIN32
+#include <Lmcons.h>
+#include <windows.h>
+
+char usernameCharacters[UNLEN + 1];
+DWORD usernameLength = (UNLEN + 1);
+GetUserName(usernameCharacters, &usernameLength);
+std::string username = usernameCharacters;
+std::string wallpaperDirectoryPath =
+    "C:\\Users\\" + username + "\\Pictures\\Wallpapers"
+#else
+#include <unistd.h>
+
+char usernameCharacters[256];
+int result = getlogin_r(usernameCharacters, 256);
+std::string username = usernameCharacters;
+std::string wallpaperDirectoryPath =
+    "/home/" + username + "/Pictures/Wallpapers";
+#endif
+    ; // In this ifdef else block all the os specific code should be inserted
+
+pathVector getFilePaths(std::string pathToDirectory) {
+
+  struct stat fileMetadata;
+  pathVector filePaths;
+
+  for (const auto &entryInDirectory :
+       std::filesystem::directory_iterator(pathToDirectory)) {
+
+    std::filesystem::path entryPath = entryInDirectory.path();
+    std::string entryPathString = entryPath.string();
+    const char *entryPathCString = entryPathString.c_str();
+
+    if ((stat(entryPathCString, &fileMetadata) == 0) &&
+        !(fileMetadata.st_mode & S_IFDIR)) {
+      filePaths.push_back(entryPathString);
+    }
+  }
+
+  return filePaths;
+}
+
+ITEM **createItemsOutOfFilePaths(const pathVector &filePaths) {
+  ITEM **ItemsOfFilePaths;
+  int numberOfPaths = filePaths.size();
+  ItemsOfFilePaths = (ITEM **)calloc(numberOfPaths + 1, sizeof(ITEM *));
+
+  for (int pathNumber = 0; pathNumber < numberOfPaths; pathNumber++) {
+    const char *currentPath = filePaths[pathNumber].c_str();
+    ItemsOfFilePaths[pathNumber] = new_item(currentPath, currentPath);
+  }
+
+  ItemsOfFilePaths[numberOfPaths] = (ITEM *)NULL;
+
+  return ItemsOfFilePaths;
+}
+
+WINDOW *createNewWindow(int height, int width, int startY, int startX) {
   WINDOW *localWindow;
 
-  localWindow = newwin (height, width, startY, startX);
-  box (localWindow, 0, 0);
-  wrefresh (localWindow); /* Show that box 		*/
+  localWindow = newwin(height, width, startY, startX);
+  box(localWindow, 0, 0);
+  wrefresh(localWindow); /* Show that box 		*/
 
   return localWindow;
 }
 
-void
-destroyWindow (WINDOW *localWindow)
-{
+void destroyWindow(WINDOW *localWindow) {
   /* box(localWindow, ' ', ' '); : This won't produce the desired
    * result of erasing the window. It will leave it's four corners
    * and so an ugly remnant of window.
    */
-  wborder (localWindow, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');
+  wborder(localWindow, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');
   /* The parameters taken are
    * 1. win: the window on which to operate
    * 2. ls: character to be used for the left side of the window
@@ -36,18 +95,16 @@ destroyWindow (WINDOW *localWindow)
    * 8. bl: character to be used for the bottom left corner of the window
    * 9. br: character to be used for the bottom right corner of the window
    */
-  wrefresh (localWindow);
-  delwin (localWindow);
+  wrefresh(localWindow);
+  delwin(localWindow);
 }
 
-void
-resizeUpdateWindow (WINDOW *localWindow, int lines, int columns, int startY,
-                    int startX)
-{
-  wresize (localWindow, lines, columns);
-  mvwin (localWindow, startY, startX);
-  redrawwin (localWindow);
-  wrefresh (localWindow);
+void resizeUpdateWindow(WINDOW *localWindow, int lines, int columns, int startY,
+                        int startX) {
+  wresize(localWindow, lines, columns);
+  mvwin(localWindow, startY, startX);
+  redrawwin(localWindow);
+  wrefresh(localWindow);
 }
 
 #endif
