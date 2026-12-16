@@ -31,6 +31,11 @@ int main() {
   } while (ch_int != (int)QUIT_CHAR);
   destroyWindow(wallpaperListingWindow);
   destroyWindow(wallpaperViewWindow);
+  for (int itemNumber = 0; itemNumber < wallpaperFiles.size(); itemNumber++) {
+    ITEM *item = wallpaperFileItems[itemNumber];
+    free_item(item);
+  }
+  free_menu(wallpaperFileMenu);
   endwin();
   return 0;
 }
