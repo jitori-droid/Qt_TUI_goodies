@@ -1,4 +1,4 @@
-dependenciesWallpaperChangerTUI := main.cpp ncurses_custom_utils.cpp
+dependenciesWallpaperChangerTUI := main.cpp ncursesWallpaperSwitcher.cpp
 
 WallpaperChangerTUI: $(dependenciesWallpaperChangerTUI)
 	g++ main.cpp -o WallpaperChangerTUI -lncurses -lmenu
